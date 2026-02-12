@@ -17,21 +17,33 @@
 }
 
 .freccia {
+  border: none;
+  outline: none;
+  box-shadow: none;
+}
+
+.freccia:focus,
+.freccia:focus-visible,
+.freccia:active {
+  outline: none;
+  box-shadow: none;
+}
+
+.freccia {
   width: 44px;
   height: 44px;
-  border: 2px solid rgba(0, 0, 0, 0.55);
   background: transparent;
   cursor: pointer;
-  font-size: 28px;
+  font-size: 50px;
+  font-weight: 500;
   line-height: 1;
-  color: rgba(0, 0, 0, 0.75);
+  color: #333333;
   display: grid;
   place-items: center;
-  border-radius: 14px;
 }
 
 .freccia:hover {
-  background: rgba(0, 0, 0, 0.06);
+  color: white;
 }
 
 .griglia {
@@ -118,7 +130,6 @@
   text-align: center;
 
   display: -webkit-box;
-  -webkit-line-clamp: 4;
   -webkit-box-orient: vertical;
   overflow: hidden;
 }
@@ -139,11 +150,6 @@
   display: flex;
   align-items: center;
   gap: 10px;
-}
-
-.logo-icona {
-  font-size: clamp(22px, 3vw, 34px);
-  color: rgba(0, 0, 0, 0.7);
 }
 
 .logo-testo {
