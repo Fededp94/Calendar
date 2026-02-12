@@ -40,7 +40,6 @@ export default function Calendario() {
       celle.push({ tipo: "giorno", numero: giorno, testo: "" });
     }
 
-    // Completa l’ultima riga per avere sempre righe complete da 7 colonne
     while (celle.length % 7 !== 0) {
       celle.push({ tipo: "vuoto" });
     }

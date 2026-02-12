@@ -1,10 +1,10 @@
 .pagina {
   min-height: 100vh;
   width: 100%;
-  background: #26f0d3; /* turchese */
+  background: #ff8fc7; /* turchese */
   padding: clamp(14px, 3vw, 28px);
   box-sizing: border-box;
-  font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+  font-family: sans-serif;
 }
 
 /* Frecce in alto: una a sinistra e una a destra */
@@ -52,11 +52,24 @@
 
 /* GIORNI */
 .cella--giorno {
-  background: #c7f04a; /* verde lime */
+  background: #fac000;
+  background: linear-gradient(
+    0deg,
+    rgba(250, 192, 0, 1) 0%,
+    rgba(250, 225, 0, 1) 100%
+  ); /* verde lime */
   display: flex;
   flex-direction: column;
   justify-content: center;
   cursor: pointer;
+  transition: transform 180ms ease, box-shadow 180ms ease;
+  will-change: transform;
+  border-radius: 20px;
+}
+
+.cella--giorno:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 12px 24px rgba(0, 0, 0, 0.22);
 }
 
 .giorno-numero {
