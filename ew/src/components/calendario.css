@@ -77,7 +77,10 @@
   justify-content: center;
   cursor: pointer;
 
-  transition: transform 180ms ease, box-shadow 180ms ease, background 180ms ease;
+  transition:
+    transform 180ms ease,
+    box-shadow 180ms ease,
+    background 180ms ease;
   will-change: transform;
 }
 
@@ -226,20 +229,32 @@
 }
 
 /* Responsive */
-@media (max-width: 900px) {
-  .griglia {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-  }
-}
-
 @media (max-width: 520px) {
   .griglia {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-columns: repeat(7, minmax(0, 1fr)); /* resta come desktop */
+    gap: 8px; /* più stretto */
   }
 
-  .freccia {
-    width: 40px;
-    height: 40px;
-    font-size: 26px;
+  .cella {
+    height: 60px; /* più bassa */
+    border-radius: 14px;
+  }
+
+  .giorno-numero {
+    font-size: 22px;
+  }
+
+  .giorno-impegno {
+    font-size: 12px; /* se hai testo nelle rosse */
+    padding: 6px;
+  }
+}
+@media (max-width: 360px) {
+  .griglia {
+    overflow-x: auto;
+    padding-bottom: 8px;
+  }
+  .griglia::-webkit-scrollbar {
+    height: 6px;
   }
 }
