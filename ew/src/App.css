@@ -30,11 +30,74 @@
     margin: 0;
   }
 
+  /* Pulsanti circolari per cambiare mese */
   #root .freccia {
+    position: relative;
+    width: 44px;
+    height: 44px;
     padding: 0;
+    border-radius: 50%;
+    background-color: rgba(255, 255, 255, 0.55);
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.12);
+    color: #333333;
+    font-size: 0;
   }
 
-  /* Il mese occupa la prima riga; i giorni si distribuiscono su cinque colonne. */
+  #root .freccia > span {
+    display: none;
+  }
+
+  /* Freccia sinistra centrata sui due assi */
+  #root .freccia::before {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 10px;
+    height: 18px;
+    background-color: currentColor;
+    clip-path: polygon(72% 0, 100% 0, 30% 50%, 100% 100%, 72% 100%, 0 50%);
+    transform: translate(-50%, -50%);
+  }
+
+  /* Il secondo pulsante mostra la stessa freccia rivolta a destra */
+  #root .freccia:last-child::before {
+    transform: translate(-50%, -50%) scaleX(-1);
+  }
+
+  #root .freccia:active {
+    background-color: rgba(255, 255, 255, 0.8);
+    box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.15);
+  }
+
+  #root .freccia {
+    position: relative;
+    border: solid 3px #333333;
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    border-radius: 50%;
+    font-size: 0;
+    color: #333333;
+    background: linear-gradient(to bottom, #fae100, #fac000);
+    box-shadow:
+      inset 0 1px 0 #ffffff,
+      0 5px 0 #c86194,
+      0 10px 13px rgba(107, 34, 72, 0.25);
+    transition:
+      transform 100ms ease,
+      box-shadow 100ms ease;
+  }
+
+  #root .freccia:active {
+    transform: translateY(2px);
+    box-shadow:
+      inset 0 1px 2px rgba(107, 34, 72, 0.12),
+      0 1px 0 #c86194,
+      0 2px 3px rgba(107, 34, 72, 0.18);
+  }
+
+  /* Mese sulla prima riga e giorni su cinque colonne */
   #root .griglia {
     display: grid;
     width: 100%;

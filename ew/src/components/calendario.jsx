@@ -164,7 +164,7 @@ export default function Calendario() {
           onClick={vaiAlMeseSuccessivo}
           type="button"
           aria-label="Mese successivo">
-          ›
+          <span aria-hidden="true">›</span>
         </button>
       </div>
 
@@ -268,7 +268,7 @@ export default function Calendario() {
                 className="btn btn--ghost"
                 type="button"
                 onClick={svuotaImpegno}>
-                Svuota
+                Clean
               </button>
 
               <button
