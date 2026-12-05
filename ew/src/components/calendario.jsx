@@ -11,9 +11,9 @@ function creaChiaveData(meseVisualizzato, numeroGiorno) {
     new Date(
       meseVisualizzato.getFullYear(),
       meseVisualizzato.getMonth(),
-      numeroGiorno
+      numeroGiorno,
     ),
-    "yyyy-MM-dd"
+    "yyyy-MM-dd",
   );
 }
 
@@ -33,7 +33,7 @@ function salvaImpegni(impegni) {
 export default function Calendario() {
   const [meseVisualizzato, setMeseVisualizzato] = useState(new Date());
   const [impegniPerGiorno, setImpegniPerGiorno] = useState(() =>
-    caricaImpegni()
+    caricaImpegni(),
   );
 
   // modal
@@ -222,7 +222,7 @@ export default function Calendario() {
                 ? `Cosa devi fare il ${giornoSelezionato.numero} ${format(
                     meseVisualizzato,
                     "MMMM",
-                    { locale: it }
+                    { locale: it },
                   )}?`
                 : "Aggiungi impegno"}
             </div>
@@ -232,7 +232,7 @@ export default function Calendario() {
               className="modal-testo"
               value={testoImpegno}
               onChange={(e) => setTestoImpegno(e.target.value)}
-              placeholder="Scrivi qui… 😉"
+              placeholder="Scrivi qui… ❤️"
               rows={4}
               autoFocus
             />
