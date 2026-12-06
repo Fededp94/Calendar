@@ -5,17 +5,7 @@ import { it } from "date-fns/locale";
 import EmojiPicker from "emoji-picker-react";
 
 const CHIAVE_STORAGE = "ew_impegni_v1";
-
-function creaChiaveData(meseVisualizzato, numeroGiorno) {
-  return format(
-    new Date(
-      meseVisualizzato.getFullYear(),
-      meseVisualizzato.getMonth(),
-      numeroGiorno,
-    ),
-    "yyyy-MM-dd",
-  );
-}
+const GIORNI_SETTIMANA = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
 
 function caricaImpegni() {
   try {
@@ -32,16 +22,12 @@ function salvaImpegni(impegni) {
 
 export default function Calendario() {
   const [meseVisualizzato, setMeseVisualizzato] = useState(new Date());
-  const [impegniPerGiorno, setImpegniPerGiorno] = useState(() =>
-    caricaImpegni(),
-  );
+  const [impegniPerGiorno, setImpegniPerGiorno] = useState(caricaImpegni);
 
-  // modal
   const [modalAperta, setModalAperta] = useState(false);
-  const [giornoSelezionato, setGiornoSelezionato] = useState(null); // { numero, chiave }
+  const [giornoSelezionato, setGiornoSelezionato] = useState(null);
   const [testoImpegno, setTestoImpegno] = useState("");
 
-  // emoji
   const [mostraEmoji, setMostraEmoji] = useState(false);
   const textareaRef = useRef(null);
 
@@ -59,11 +45,9 @@ export default function Calendario() {
     setMeseVisualizzato((prev) => addMonths(prev, 1));
   }
 
-  function apriFinestraPerGiorno(numero) {
-    const chiave = creaChiaveData(meseVisualizzato, numero);
-    const esistente = impegniPerGiorno[chiave] || "";
-    setGiornoSelezionato({ numero, chiave });
-    setTestoImpegno(esistente);
+  function apriFinestraPerGiorno(cella) {
+    setGiornoSelezionato({ numero: cella.numero, chiave: cella.chiave });
+    setTestoImpegno(cella.testo);
     setMostraEmoji(false);
     setModalAperta(true);
   }
@@ -97,7 +81,6 @@ export default function Calendario() {
 
   function svuotaImpegno() {
     setTestoImpegno("");
-    // rimetti il focus sul textarea
     setTimeout(() => textareaRef.current?.focus(), 0);
   }
 
@@ -117,7 +100,6 @@ export default function Calendario() {
 
     setTestoImpegno(nuovo);
 
-    // riposiziona il cursore dopo l'emoji
     setTimeout(() => {
       ta.focus();
       const pos = start + emoji.length;
@@ -126,6 +108,8 @@ export default function Calendario() {
   }
 
   const celleCalendario = useMemo(() => {
+    const anno = meseVisualizzato.getFullYear();
+    const mese = meseVisualizzato.getMonth();
     const numeroGiorni = getDaysInMonth(meseVisualizzato);
 
     const celle = [
@@ -135,10 +119,18 @@ export default function Calendario() {
     ];
 
     for (let giorno = 1; giorno <= numeroGiorni; giorno++) {
-      const chiave = creaChiaveData(meseVisualizzato, giorno);
+      const data = new Date(anno, mese, giorno);
+      const chiave = format(data, "yyyy-MM-dd");
       const testo = impegniPerGiorno[chiave] || "";
-      const occupato = Boolean(testo.trim());
-      celle.push({ tipo: "giorno", numero: giorno, chiave, testo, occupato });
+
+      celle.push({
+        tipo: "giorno",
+        numero: giorno,
+        giornoSettimana: GIORNI_SETTIMANA[data.getDay()],
+        chiave,
+        testo,
+        occupato: Boolean(testo.trim()),
+      });
     }
 
     while (celle.length % 7 !== 0) {
@@ -156,7 +148,7 @@ export default function Calendario() {
           onClick={vaiAlMesePrecedente}
           type="button"
           aria-label="Mese precedente">
-          ‹
+          <span aria-hidden="true">‹</span>
         </button>
 
         <button
@@ -192,32 +184,36 @@ export default function Calendario() {
 
           return (
             <button
-              key={indice}
+              key={cella.chiave}
               className={`cella cella--giorno ${
                 cella.occupato ? "cella--occupata" : ""
               }`}
-              onClick={() => apriFinestraPerGiorno(cella.numero)}
+              onClick={() => apriFinestraPerGiorno(cella)}
               type="button"
               title="Clicca per aggiungere/modificare">
+              <span className="giorno-settimana" lang="en">
+                {cella.giornoSettimana}
+              </span>
+
               {cella.occupato ? (
-                <div className="giorno-impegno">{cella.testo}</div>
+                <span className="giorno-impegno">{cella.testo}</span>
               ) : (
-                <div className="giorno-numero">{cella.numero}</div>
+                <span className="giorno-numero">{cella.numero}</span>
               )}
             </button>
           );
         })}
       </div>
 
-      {/* MODAL */}
       {modalAperta && (
         <div className="overlay" onClick={chiudiFinestra} role="presentation">
           <div
             className="modal"
             onClick={(e) => e.stopPropagation()}
             role="dialog"
-            aria-modal="true">
-            <div className="modal-titolo">
+            aria-modal="true"
+            aria-labelledby="titolo-impegno">
+            <div className="modal-titolo" id="titolo-impegno">
               {giornoSelezionato
                 ? `Cosa devi fare il ${giornoSelezionato.numero} ${format(
                     meseVisualizzato,
@@ -249,7 +245,6 @@ export default function Calendario() {
             )}
 
             <div className="modal-bottoni">
-              {/* Pulsante emoji a sinistra di Annulla */}
               <button
                 className="btn btn--ghost"
                 type="button"
